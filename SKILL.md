@@ -43,6 +43,12 @@ most important finding, because AI crawlers get the same treatment.
 Read `PAGE_TEXT` (what an AI crawler sees: no JavaScript, plus the list of
 pages found on the site). Judge each check
 below strictly from that text, as a skeptical reviewer, not a cheerleader.
+A pass must be earned: give `pass` only when the page clearly meets the
+whole "pass" column, with evidence you can quote. When in doubt, it's `warn`.
+Most real sites get a mix of pass, warn and fail; seven passes is rare and
+needs seven pieces of quoted evidence. A one-page site, a site with no
+customer proof, or a site whose page list shows no content pages should not
+pass `quote.evidence` or `formats.buyer-questions`.
 `d` is one sentence of evidence that quotes or names something specific from
 the page (max ~200 characters). Write `d` in English.
 
@@ -109,9 +115,11 @@ Keep it short:
 
 1. The score, `N/100`, and the one-sentence verdict (the biggest problem, in plain words).
 2. The top 3 to 5 fixes, most important first, each with what to change.
-3. The full `REPORT_URL`, on its own line, unshortened. It contains the whole
-   report, so tell them it's private until they share it. If you can open URLs
-   for the user, open it.
+3. The report link as a short Markdown link, never the raw URL (it is a few
+   thousand characters long because the whole report lives inside it):
+   `[Open your full report](REPORT_URL)`. `report.mjs` already opened it in
+   the user's browser when it printed `OPENED=yes`; say so. Tell them the link
+   is private until they share it.
 4. One line: the report has buttons to ask ChatGPT, Perplexity and Google AI
    Mode the buyer prompts, so they can see which sources get quoted today.
 

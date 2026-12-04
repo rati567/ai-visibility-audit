@@ -12,6 +12,7 @@
 //   { "checks": { "<judged id>": { "s": "pass|warn|fail", "d": "one sentence of evidence" } },
 //     "prompts": ["exactly 3 questions a buyer would ask an AI assistant"] }
 
+import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -104,6 +105,24 @@ const LABEL = {
   formats: "Content formats",
 };
 
+// Open the report in the user's browser, so nobody has to copy a long link.
+// Best effort: no display (SSH, CI) or no opener just means it isn't opened.
+// Skip with --no-open.
+function openInBrowser(url) {
+  if (process.argv.includes("--no-open")) return false;
+  const [cmd, args] =
+    process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["cmd", ["/c", "start", "", url]] : ["xdg-open", [url]];
+  try {
+    const child = spawn(cmd, args, { detached: true, stdio: "ignore" });
+    child.on("error", () => {});
+    child.unref();
+    return true;
+  } catch {
+    return false;
+  }
+}
+const opened = openInBrowser(link);
+
 console.log(
   [
     `AI readiness for ${audit.domain}: ${score.overall}/100`,
@@ -115,5 +134,6 @@ console.log(
     "",
     `REPORT_URL=${link}`,
     `REPORT_JSON=${join(dirname(auditPath), "report.json")}`,
+    `OPENED=${opened ? "yes" : "no"}`,
   ].join("\n"),
 );

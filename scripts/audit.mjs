@@ -293,6 +293,7 @@ let sitemapUrls = [];
     if (!lastmods.length) add("read.sitemap", "warn", `${entries.length} URLs, but no <lastmod> dates, so crawlers can't tell what changed.`);
     else if (entries.length >= 5 && unique.size === 1) add("read.sitemap", "warn", `All ${entries.length} URLs share one <lastmod> date. Crawlers ignore dates that look auto-generated.`);
     else if (!listed) add("read.sitemap", "warn", `Sitemap has ${entries.length} URLs but isn't listed in robots.txt.`);
+    else if (entries.length + extraSitemaps.flatMap((r) => parse(r.body)).length < 5) add("read.sitemap", "warn", `The sitemap lists only ${entries.length} URL${entries.length === 1 ? "" : "s"}, so crawlers find almost nothing beyond the homepage.`);
     else add("read.sitemap", "pass", `${entries.length} URLs with real <lastmod> dates, listed in robots.txt.`);
   }
 }
@@ -334,8 +335,9 @@ if (llmsRes.ok && llmsRes.status === 200 && !isHtml(llmsRes) && /^\s*#/.test(llm
   const bytes = Buffer.byteLength(html);
   const ratio = Buffer.byteLength(text) / Math.max(bytes, 1);
   const pct = `${Math.max(1, Math.round(ratio * 100))}%`;
-  if (bytes > 2 * 1024 * 1024) add("read.page-weight", "fail", `HTML is ${kb(bytes)}. AI fetchers truncate long pages, so content near the end gets lost.`);
-  else if (bytes > 800 * 1024 || ratio < 0.02) add("read.page-weight", "warn", `HTML is ${kb(bytes)} and only ${pct} of it is readable text.`);
+  if (bytes > 1.5 * 1024 * 1024) add("read.page-weight", "fail", `HTML is ${kb(bytes)}. AI fetchers truncate long pages, so content near the end gets lost.`);
+  else if (ratio < 0.02) add("read.page-weight", "fail", `HTML is ${kb(bytes)} and only ${pct} of it is readable text. The words are buried in code.`);
+  else if (bytes > 800 * 1024 || ratio < 0.05) add("read.page-weight", "warn", `HTML is ${kb(bytes)} and only ${pct} of it is readable text.`);
   else add("read.page-weight", "pass", `HTML is ${kb(bytes)}, ${pct} readable text.`);
 }
 
@@ -548,19 +550,17 @@ const site = classifyPages(
   const where = sitemapUrls.length ? `${site.total} pages in your sitemap and homepage links` : `${site.total} pages linked from your homepage (no sitemap to read)`;
   const eg = (xs) => `e.g. ${clip(xs[0], 70)}`;
   Object.assign(metrics, { urls: site.total, posts: site.posts.length, listicles: site.listicles.length, comparisons: site.comparisons.length, howtos: site.howtos.length });
-  const few = site.total < 15;
-
   if (site.listicles.length >= 2) add("formats.listicles", "pass", `${site.listicles.length} "best of" list pages, ${eg(site.listicles)}.`);
   else if (site.listicles.length === 1) add("formats.listicles", "warn", `Only one "best of" list page (${clip(site.listicles[0], 70)}) among ${where}.`);
-  else add("formats.listicles", few ? "warn" : "fail", `No "best X for Y" list pages among ${where}.`);
+  else add("formats.listicles", "fail", `No "best X for Y" list pages among ${where}.`);
 
   if (site.comparisons.length >= 2) add("formats.comparisons", "pass", `${site.comparisons.length} comparison or alternatives pages, ${eg(site.comparisons)}.`);
   else if (site.comparisons.length === 1) add("formats.comparisons", "warn", `Only one comparison page (${clip(site.comparisons[0], 70)}) among ${where}.`);
-  else add("formats.comparisons", few ? "warn" : "fail", `No "X vs Y" or "alternatives" pages among ${where}.`);
+  else add("formats.comparisons", "fail", `No "X vs Y" or "alternatives" pages among ${where}.`);
 
   if (site.howtos.length >= 3) add("formats.how-tos", "pass", `${site.howtos.length} how-to or guide pages, ${eg(site.howtos)}.`);
   else if (site.howtos.length) add("formats.how-tos", "warn", `Only ${site.howtos.length} how-to or guide page${site.howtos.length === 1 ? "" : "s"} (${clip(site.howtos[0], 70)}).`);
-  else add("formats.how-tos", "warn", `No how-to or guide pages among ${where}.`);
+  else add("formats.how-tos", "fail", `No how-to or guide pages among ${where}.`);
 
   const faqSchema = nodes.some((n) => ldTypes(n).includes("FAQPage"));
   const faqHeading = hs.some((h) => /faq|frequently asked|preguntas frecuentes|questions/i.test(h.text));

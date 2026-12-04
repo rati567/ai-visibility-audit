@@ -2,13 +2,13 @@
   "$description": "Oncited AI-visibility audit — the ONE catalog of checks, pillars, weights and AI crawlers. Read by the skill scripts (scripts/*.mjs) AND by the report page (src/lib/free-report/*, via the @skill alias), so the terminal score and the web report always agree. Changing an id is a breaking change: report links in the wild carry these ids, and the page's copy hangs off them (marketing.freeReport.checks.<id>).",
   "version": 1,
   "pillars": [
-    { "id": "access", "weight": 25 },
-    { "id": "rendering", "weight": 15 },
-    { "id": "agents", "weight": 8 },
-    { "id": "entity", "weight": 15 },
+    { "id": "access", "weight": 15 },
+    { "id": "rendering", "weight": 10 },
+    { "id": "agents", "weight": 5 },
+    { "id": "entity", "weight": 20 },
     { "id": "writing", "weight": 10 },
     { "id": "quotability", "weight": 15 },
-    { "id": "formats", "weight": 12 }
+    { "id": "formats", "weight": 25 }
   ],
   "checks": [
     { "id": "access.https", "pillar": "access", "weight": 2, "kind": "auto" },
