@@ -1,0 +1,91 @@
+{
+  "$description": "Oncited AI-visibility audit — the ONE catalog of checks, pillars, weights and AI crawlers. Read by the skill scripts (scripts/*.mjs) AND by the report page (src/lib/free-report/*, via the @skill alias), so the terminal score and the web report always agree. Changing an id is a breaking change: report links in the wild carry these ids, and the page's copy hangs off them (marketing.freeReport.checks.<id>).",
+  "version": 1,
+  "pillars": [
+    { "id": "access", "weight": 25 },
+    { "id": "rendering", "weight": 15 },
+    { "id": "agents", "weight": 8 },
+    { "id": "entity", "weight": 15 },
+    { "id": "writing", "weight": 10 },
+    { "id": "quotability", "weight": 15 },
+    { "id": "formats", "weight": 12 }
+  ],
+  "checks": [
+    { "id": "access.https", "pillar": "access", "weight": 2, "kind": "auto" },
+    { "id": "access.robots-txt", "pillar": "access", "weight": 1, "kind": "auto" },
+    { "id": "access.search-bots", "pillar": "access", "weight": 5, "kind": "auto" },
+    { "id": "access.firewall", "pillar": "access", "weight": 5, "kind": "auto" },
+    { "id": "access.training-bots", "pillar": "access", "weight": 0, "kind": "auto" },
+    { "id": "access.meta-robots", "pillar": "access", "weight": 4, "kind": "auto" },
+    { "id": "access.content-signals", "pillar": "access", "weight": 1, "kind": "auto" },
+
+    { "id": "read.server-rendered", "pillar": "rendering", "weight": 6, "kind": "auto" },
+    { "id": "read.sitemap", "pillar": "rendering", "weight": 3, "kind": "auto" },
+    { "id": "read.page-weight", "pillar": "rendering", "weight": 2, "kind": "auto" },
+    { "id": "read.headings", "pillar": "rendering", "weight": 2, "kind": "auto" },
+    { "id": "read.title-meta", "pillar": "rendering", "weight": 2, "kind": "auto" },
+    { "id": "read.canonical", "pillar": "rendering", "weight": 1, "kind": "auto" },
+    { "id": "read.lang", "pillar": "rendering", "weight": 1, "kind": "auto" },
+    { "id": "read.image-alt", "pillar": "rendering", "weight": 1, "kind": "auto" },
+
+    { "id": "agents.markdown", "pillar": "agents", "weight": 3, "kind": "auto" },
+    { "id": "agents.markdown-pages", "pillar": "agents", "weight": 2, "kind": "auto" },
+    { "id": "agents.llms-txt", "pillar": "agents", "weight": 2, "kind": "auto" },
+    { "id": "agents.controls", "pillar": "agents", "weight": 2, "kind": "auto" },
+    { "id": "agents.captcha", "pillar": "agents", "weight": 1, "kind": "auto" },
+    { "id": "agents.discovery", "pillar": "agents", "weight": 1, "kind": "auto" },
+
+    { "id": "understand.org-schema", "pillar": "entity", "weight": 3, "kind": "auto" },
+    { "id": "understand.schema-valid", "pillar": "entity", "weight": 1, "kind": "auto" },
+    { "id": "understand.same-as", "pillar": "entity", "weight": 2, "kind": "auto" },
+    { "id": "understand.about-contact", "pillar": "entity", "weight": 1, "kind": "auto" },
+    { "id": "understand.clear-identity", "pillar": "entity", "weight": 3, "kind": "judged" },
+    { "id": "understand.facts-in-text", "pillar": "entity", "weight": 2, "kind": "judged" },
+
+    { "id": "text.depth", "pillar": "writing", "weight": 2, "kind": "auto" },
+    { "id": "text.sentences", "pillar": "writing", "weight": 2, "kind": "auto" },
+    { "id": "text.grade", "pillar": "writing", "weight": 2, "kind": "auto" },
+    { "id": "text.paragraphs", "pillar": "writing", "weight": 1, "kind": "auto" },
+    { "id": "text.plain-language", "pillar": "writing", "weight": 3, "kind": "judged" },
+
+    { "id": "quote.direct-answer", "pillar": "quotability", "weight": 3, "kind": "judged" },
+    { "id": "quote.self-contained", "pillar": "quotability", "weight": 2, "kind": "judged" },
+    { "id": "quote.evidence", "pillar": "quotability", "weight": 2, "kind": "judged" },
+    { "id": "quote.question-headings", "pillar": "quotability", "weight": 1, "kind": "auto" },
+    { "id": "quote.structured-content", "pillar": "quotability", "weight": 1, "kind": "auto" },
+    { "id": "quote.author", "pillar": "quotability", "weight": 1, "kind": "auto" },
+    { "id": "quote.freshness", "pillar": "quotability", "weight": 2, "kind": "auto" },
+    { "id": "quote.outbound-links", "pillar": "quotability", "weight": 1, "kind": "auto" },
+
+    { "id": "formats.listicles", "pillar": "formats", "weight": 3, "kind": "auto" },
+    { "id": "formats.comparisons", "pillar": "formats", "weight": 3, "kind": "auto" },
+    { "id": "formats.how-tos", "pillar": "formats", "weight": 2, "kind": "auto" },
+    { "id": "formats.faq", "pillar": "formats", "weight": 2, "kind": "auto" },
+    { "id": "formats.blog", "pillar": "formats", "weight": 2, "kind": "auto" },
+    { "id": "formats.buyer-questions", "pillar": "formats", "weight": 3, "kind": "judged" }
+  ],
+  "engines": [
+    { "id": "chatgpt", "name": "ChatGPT" },
+    { "id": "claude", "name": "Claude" },
+    { "id": "perplexity", "name": "Perplexity" },
+    { "id": "google", "name": "Google AI" },
+    { "id": "copilot", "name": "Copilot" },
+    { "id": "training", "name": "Training crawlers" }
+  ],
+  "bots": [
+    { "id": "oai-searchbot", "token": "OAI-SearchBot", "engine": "chatgpt", "role": "search", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.3; +https://openai.com/searchbot", "fetch": true },
+    { "id": "chatgpt-user", "token": "ChatGPT-User", "engine": "chatgpt", "role": "user", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot", "fetch": true },
+    { "id": "claude-searchbot", "token": "Claude-SearchBot", "engine": "claude", "role": "search", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +Claude-SearchBot@anthropic.com)", "fetch": true },
+    { "id": "claude-user", "token": "Claude-User", "engine": "claude", "role": "user", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)", "fetch": true },
+    { "id": "perplexitybot", "token": "PerplexityBot", "engine": "perplexity", "role": "search", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)", "fetch": true },
+    { "id": "perplexity-user", "token": "Perplexity-User", "engine": "perplexity", "role": "user", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)", "fetch": true },
+    { "id": "googlebot", "token": "Googlebot", "engine": "google", "role": "search", "ua": "", "fetch": false },
+    { "id": "bingbot", "token": "bingbot", "engine": "copilot", "role": "search", "ua": "", "fetch": false },
+    { "id": "gptbot", "token": "GPTBot", "engine": "training", "role": "training", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.3; +https://openai.com/gptbot", "fetch": true },
+    { "id": "claudebot", "token": "ClaudeBot", "engine": "training", "role": "training", "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "fetch": false },
+    { "id": "google-extended", "token": "Google-Extended", "engine": "training", "role": "training", "ua": "", "fetch": false },
+    { "id": "applebot-extended", "token": "Applebot-Extended", "engine": "training", "role": "training", "ua": "", "fetch": false },
+    { "id": "ccbot", "token": "CCBot", "engine": "training", "role": "training", "ua": "", "fetch": false },
+    { "id": "meta-externalagent", "token": "meta-externalagent", "engine": "training", "role": "training", "ua": "", "fetch": false }
+  ]
+}
